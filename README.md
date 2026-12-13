@@ -1,256 +1,285 @@
-# Telecom Customer Analytics
-## Customer Churn Prediction and Next-Month Data Usage Forecasting
+# UC05 – Telecom Customer Plan Fit and Retention Analysis
+
+## NovaLink Mobile | Customer Churn Prediction, Data Usage Forecasting & Customer Segmentation
 
 ---
 
 ## 1. Project Overview
 
-The Telecom Customer Analytics project focuses on analyzing telecom customer behavior using data analytics, statistical techniques, Machine Learning, and Deep Learning.
+The **Telecom Customer Plan Fit and Retention Analysis** project focuses on analyzing customer behavior, identifying customers at risk of churn, forecasting future data usage, and understanding customer segments to support better telecom business decisions.
 
-Telecommunication companies generate large amounts of customer data related to service usage, billing, network performance, customer satisfaction, and subscription patterns. Analyzing this information can help businesses understand customer behavior, identify potential churn risks, and predict future data consumption.
+The project is based on a business scenario involving **NovaLink Mobile**, a telecommunications service provider. The company wants to improve customer retention, understand customer usage patterns, and identify whether customers are using suitable telecom plans.
 
-This project develops an end-to-end analytics workflow addressing two important business problems:
+The solution combines data engineering, SQL-based analysis, exploratory data analysis (EDA), statistical analysis, machine learning, deep learning, and customer segmentation.
 
-1. **Customer Churn Prediction:** Predict whether a customer is likely to leave the telecom service within the next 30 days.
-2. **Next-Month Data Usage Forecasting:** Predict the amount of data a customer is expected to consume in the following month.
+The project addresses three major analytical problems:
 
-The project also includes customer segmentation, statistical analysis, SQL-based exploration, and business recommendations to support customer retention and data plan optimization.
+1. **Customer Churn Classification:** Predict whether a customer is likely to churn within the next 30 days.
+2. **Data Usage Regression:** Estimate the customer's data consumption for the next month.
+3. **Customer Segmentation:** Group customers based on their behavior and usage characteristics to support targeted business strategies.
 
-## 2. Project Objectives
+An additional business objective is to prioritize customer retention activities within a limited operational review capacity of **8% of the customer base**.
 
-The primary objectives are:
+---
 
-- Understand telecom customer behavior and usage patterns.
-- Perform data cleaning and preprocessing.
-- Conduct Exploratory Data Analysis (EDA) to identify meaningful patterns.
-- Apply statistical techniques to investigate relationships between customer attributes and churn.
-- Use SQL for structured data analysis.
-- Perform feature engineering to improve model inputs.
-- Apply chronological data splitting to maintain temporal consistency.
-- Develop multiple Machine Learning and Deep Learning models.
-- Evaluate and compare classification and regression models.
-- Identify customers with higher predicted churn risk.
-- Forecast next-month customer data usage.
-- Analyze customer segments based on churn risk and usage categories.
-- Generate actionable business recommendations.
+## 2. Business Problem
 
-## 3. Business Problems
+Telecommunication companies face several challenges in managing their customer base:
 
-### 3.1 Customer Churn Prediction
+- Customers may discontinue services due to dissatisfaction, poor service experience, or unsuitable plans.
+- Customers may consume significantly more or less data than their current plans provide.
+- Identifying customers who are likely to churn before they leave is difficult.
+- Contacting every customer for retention purposes is expensive and operationally inefficient.
+- Different customer groups require different retention and plan-recommendation strategies.
 
-Customer churn occurs when a customer discontinues or leaves a telecom service.
+NovaLink Mobile requires a data-driven approach to understand these problems and support proactive decision-making.
 
-Losing customers can negatively affect revenue, customer acquisition costs, and long-term business growth.
+### Business Questions
 
-The classification component aims to identify customers who may churn within the next 30 days.
+The project attempts to answer the following questions:
 
-The business objective is to prioritize customers for retention review while considering a limited review capacity of 8%.
+- Which customers are more likely to churn in the next 30 days?
+- What customer attributes and usage patterns are associated with churn?
+- How accurately can next-month data usage be predicted?
+- Which customers may be underusing or exceeding their available data allowances?
+- Can customers be grouped into meaningful behavioral segments?
+- How can the company prioritize retention activities when only 8% of customers can be reviewed?
+- How can analytical results support better customer retention and telecom plan recommendations?
 
-### 3.2 Next-Month Data Usage Forecasting
+---
 
-Customers have different data consumption patterns depending on their service plans, usage behavior, and other factors.
+## 3. Project Objectives
 
-Accurately forecasting future data usage can help telecom providers:
+The major objectives are:
 
-- Understand upcoming data requirements.
-- Identify potential data allowance mismatches.
-- Improve data plan recommendations.
-- Support network and resource planning.
-- Reduce customer dissatisfaction caused by insufficient data allowances.
+1. Load and inspect the provided telecom customer dataset.
+2. Clean and validate customer records while preserving the original raw data.
+3. Perform exploratory data analysis to understand customer behavior and data distributions.
+4. Use SQL queries to retrieve, filter, group, and summarize customer information.
+5. Identify important patterns and relationships among customer attributes.
+6. Prepare features for classification, regression, and clustering tasks.
+7. Develop and compare machine learning and deep learning models for churn prediction.
+8. Develop regression models to forecast next-month data usage.
+9. Apply customer segmentation to identify groups with similar characteristics.
+10. Evaluate model performance using appropriate classification and regression metrics.
+11. Apply an 8% review-capacity constraint to prioritize high-risk customers.
+12. Translate analytical findings into practical business recommendations.
 
-This problem is addressed as a regression task.
+---
 
-## 4. Dataset Description
+## 4. Team Information
 
-The project uses a telecom customer dataset containing information about customer profiles, subscription details, usage patterns, billing behavior, network performance, and churn-related information.
+**Team Name:** HUB-B2
 
-The dataset includes information such as:
+### Team Members
 
-- Customer identification.
-- Snapshot month.
-- Region and plan type.
-- Contract type.
-- Customer service and usage characteristics.
-- Data consumption and remaining allowance.
-- Network performance indicators.
-- Customer churn information.
-- Future data usage information.
+| S. No. | Team Member |
+|---:|---|
+| 1 | Madhu Kunchala |
+| 2 | Suman Srinivas |
+| 3 | Manda Lohitha |
+| 4 | Veerapaneni Sreya Angelin |
+| 5 | Mohammad Arfan |
 
-The dataset is used for both classification and regression tasks.
+---
 
-### Target Variables
+## 5. Dataset Description
 
-| Task | Target Variable | Problem Type |
-|---|---|---|
-| Churn Prediction | `churn_next_30d` | Binary Classification |
-| Data Usage Forecasting | Next-month data usage | Regression |
+### Dataset Details
 
-The churn target represents whether a customer is expected to churn within the next 30 days.
+| Attribute | Description |
+|---|---|
+| Business | NovaLink Mobile |
+| Dataset file | `UC05_Telecom_Plan_Fit_Unclean_600k.jsonl` |
+| Original records | 600,000 |
+| Number of fields | 20 |
+| Data format | JSON Lines (JSONL) |
+| Coverage period | January–December 2025 |
+| Primary analytical tasks | Classification, regression, clustering |
 
-The regression target represents the customer's data consumption in the following month.
+The dataset contains telecom customer information, service usage characteristics, and business-related attributes required to analyze churn and data consumption.
 
-## 5. Technologies and Tools Used
+### Prediction Targets
 
-### Programming Language
-- Python
+**1. Churn Classification Target**
 
-### Development Environment
-- Jupyter Notebook
+`churn_next_30d`
 
-### Data Manipulation
-- Pandas
-- NumPy
+This target represents whether a customer is expected to churn within the next 30 days.
 
-### Data Visualization
-- Matplotlib
-- Seaborn
+**2. Data Usage Regression Target**
 
-### Statistical Analysis
-- SciPy
-- Statistical hypothesis testing
-- Correlation analysis
+`next_month_data_gb`
 
-### Machine Learning
-- Scikit-learn
-- Logistic Regression
-- Random Forest
-- Other evaluated classification and regression algorithms
+This target represents the customer's data consumption in the following month, measured in gigabytes.
 
-### Deep Learning
-- TensorFlow
-- Keras
-- Artificial Neural Networks
-- Multi-Layer Perceptrons (MLP)
+The two targets support separate supervised learning problems.
 
-### Database Analysis
-- SQL
+### Data Preparation Considerations
 
-## 6. Project Methodology
+The original dataset is retained separately from the cleaned data to preserve data traceability.
+
+The cleaning process includes:
+
+- Inspecting the dataset structure and data types.
+- Checking missing and invalid values.
+- Identifying and removing exact duplicate records.
+- Validating target labels.
+- Checking numeric values and expected ranges.
+- Correcting or handling invalid data values.
+- Preventing customer identifiers and target outcomes from becoming model input features.
+
+A total of **7,200 exact duplicate records** were identified and removed from the original 600,000 records.
+
+The remaining dataset contains 592,800 records before any additional task-specific exclusions or filtering.
+
+Invalid observations are handled carefully: only the affected values are set to missing where appropriate rather than unnecessarily discarding entire customer records.
+
+---
+
+## 6. Project Workflow and Methodology
 
 The project follows a structured analytical workflow.
 
-### 6.1 Data Loading and Understanding
+### 6.1 Data Ingestion
 
-- Loaded the telecom customer dataset.
-- Examined the dataset structure and dimensions.
-- Reviewed column names and data types.
-- Identified target variables.
-- Examined basic statistical summaries.
+The original telecom dataset is provided in JSON Lines format.
 
-### 6.2 Data Cleaning and Preprocessing
+The ingestion process involves:
 
-Data quality checks were performed to prepare the dataset for analysis.
+- Loading the JSONL file.
+- Inspecting record structure and available fields.
+- Understanding data types and the meaning of important variables.
+- Checking record counts and dataset consistency.
+- Preparing the data for further analysis.
 
-Activities included:
+### 6.2 Data Cleaning and Validation
 
-- Identifying missing values.
-- Analyzing missing value percentages.
-- Checking duplicate records.
-- Examining invalid or inconsistent values.
-- Handling missing data where appropriate.
-- Reviewing numerical and categorical variables.
+Data cleaning is performed to improve the reliability of subsequent analysis and model development.
 
-### 6.3 Exploratory Data Analysis (EDA)
+Key activities include:
 
-EDA was performed to understand customer behavior and identify important patterns.
+- Duplicate identification and removal.
+- Missing-value analysis.
+- Data type validation.
+- Numeric range validation.
+- Target-label validation.
+- Handling invalid values.
+- Separating identifiers and prediction targets from model features.
 
-The analysis included:
+The original raw dataset is preserved, while cleaned data is used for analytical tasks.
 
-- Customer distribution analysis.
-- Churn distribution analysis.
-- Contract type analysis.
-- Plan type analysis.
-- Regional comparisons.
-- Data usage analysis.
-- Remaining data allowance analysis.
-- Network performance analysis.
-- Customer behavior comparisons.
-- Visualization of relationships between important variables.
+### 6.3 SQL-Based Analysis
 
-### 6.4 Statistical Analysis
+SQL is used to practice structured data retrieval and business-oriented analysis.
 
-Statistical methods were used to investigate relationships between customer attributes and churn behavior.
+The SQL analysis covers:
 
-The analysis included:
+- Selecting required customer attributes.
+- Filtering customer records.
+- Grouping customers by relevant categories.
+- Aggregating usage and customer statistics.
+- Summarizing customer characteristics.
+- Exploring business patterns through queries.
 
+This provides an additional way to investigate the dataset beyond Python-based analysis.
+
+### 6.4 Exploratory Data Analysis (EDA)
+
+EDA is performed to understand the structure, distribution, and relationships within the telecom dataset.
+
+The analysis includes:
+
+- Dataset dimensions and data types.
+- Missing-value distribution.
+- Duplicate-record inspection.
+- Descriptive statistics.
+- Numerical feature distributions.
+- Categorical feature distributions.
+- Customer churn patterns.
+- Data usage patterns.
+- Relationships between customer attributes.
 - Correlation analysis.
-- Chi-square tests for categorical relationships.
-- Comparison of churn rates across customer groups.
-- Statistical investigation of important customer characteristics.
+- Visual exploration of relevant business indicators.
 
-### 6.5 SQL Analysis
+EDA helps identify important patterns and potential issues before model development.
 
-SQL was used for structured data exploration and business-oriented analysis.
+### 6.5 Feature Engineering and Preprocessing
 
-The analysis focused on:
+Feature engineering prepares the available customer attributes for machine learning.
 
-- Customer group comparisons.
-- Churn-related summaries.
-- Usage pattern analysis.
-- Aggregations and filtering.
-- Business-focused customer insights.
+The preprocessing workflow includes:
 
-### 6.6 Feature Engineering
-
-Feature engineering was performed to create meaningful model inputs.
-
-The preprocessing workflow included:
-
-- Preparing numerical and categorical features.
+- Selecting relevant model features.
+- Excluding customer identifiers.
+- Excluding prediction targets from input features.
 - Encoding categorical variables.
-- Handling missing feature values.
-- Preparing model-ready datasets.
-- Separating predictors from target variables.
-- Applying appropriate preprocessing for different model types.
+- Preparing numerical features.
+- Handling missing values.
+- Creating task-specific feature matrices.
 
-### 6.7 Chronological Data Splitting
+Separate feature preparation is performed for churn classification, data usage regression, and customer segmentation.
 
-Training, validation, and testing datasets were prepared using chronological splitting.
+---
 
-This approach preserves the time-based nature of telecom customer records and helps evaluate model performance on later observations.
+## 7. Time-Based Model Development Strategy
 
-Separate datasets were prepared for churn classification and data usage regression.
+The project uses chronological data splitting to reflect a realistic business forecasting scenario.
 
-## 7. Churn Prediction – Classification
+| Dataset Split | Period | Purpose |
+|---|---|---|
+| Training | January–August 2025 | Model learning |
+| Validation | September–October 2025 | Model selection and tuning |
+| Testing | November–December 2025 | Final performance evaluation |
 
-### 7.1 Objective
+### Why Chronological Splitting?
 
-The objective is to predict whether a customer will churn within the next 30 days.
+Telecom customer behavior changes over time.
+
+Using earlier months for training and later months for validation and testing helps evaluate how models perform on future periods.
+
+This approach also reduces the risk of using future information to predict past outcomes.
+
+The validation dataset is used for model comparison and selection, while the test dataset is reserved for final evaluation.
+
+---
+
+## 8. Customer Churn Classification
+
+### Objective
+
+The classification task predicts whether a customer is likely to churn within the next 30 days.
+
+The target variable is:
+
+`churn_next_30d`
 
 This is a binary classification problem.
 
-### 7.2 Model Development
+### Model Development
 
-Multiple Machine Learning and Deep Learning models were developed and evaluated.
+Multiple classification approaches are explored and evaluated, including traditional machine learning and neural network-based methods.
 
-The modelling process included:
+The model development process involves:
 
-- Model training.
-- Validation performance evaluation.
-- Hyperparameter experimentation.
-- Model comparison.
-- Classification threshold and review-capacity considerations.
+1. Preparing the classification target.
+2. Selecting relevant customer features.
+3. Encoding and preprocessing input variables.
+4. Training candidate classification models.
+5. Evaluating performance on validation data.
+6. Comparing models using appropriate metrics.
+7. Selecting the model based on predictive performance and business requirements.
+8. Evaluating the selected model on the test dataset.
 
-### 7.3 Evaluation Metrics
+### Selected Model: Wider Multi-Layer Perceptron (MLP)
 
-The classification models were evaluated using:
+The Wider MLP model was selected for the churn classification task.
 
-| Metric | Purpose |
-|---|---|
-| Accuracy | Measures overall prediction correctness. |
-| Precision | Measures how many predicted churn customers actually churn. |
-| Recall | Measures how many actual churn customers are identified. |
-| F1-Score | Balances precision and recall. |
-| ROC-AUC | Measures the model's ability to distinguish between classes. |
-| PR-AUC | Evaluates precision-recall performance, particularly for imbalanced datasets. |
+The selected model is represented in the notebook by:
 
-### 7.4 Selected Churn Model
+`mlp_churn_wide`
 
-**Selected Model: Wider MLP**
-
-The Wider Multi-Layer Perceptron was selected based on its performance under the project's 8% customer-review capacity objective.
-
-Final test results:
+### Test Results
 
 | Evaluation Metric | Test Result |
 |---|---:|
@@ -258,40 +287,62 @@ Final test results:
 | Recall | 64.74% |
 | PR-AUC | 41.09% |
 
-The selected model provides churn-risk predictions that can help prioritize customers for retention review.
+### Metric Interpretation
 
-## 8. Next-Month Data Usage Forecasting – Regression
+- **Accuracy:** Measures the overall proportion of correct predictions.
+- **Recall:** Measures the proportion of actual churn customers identified by the model.
+- **PR-AUC:** Evaluates the trade-off between precision and recall, particularly useful when churn and non-churn classes are imbalanced.
 
-### 8.1 Objective
+### Business Relevance
 
-The objective is to estimate the amount of data a customer is expected to consume in the following month.
+Churn prediction helps the company identify customers who may require retention attention.
 
-This is a regression problem because the target variable represents a continuous numerical value.
+However, model selection is not based only on accuracy. The company also needs to consider how many customers can realistically be reviewed by its retention team.
 
-### 8.2 Model Development
+This leads to the 8% review-capacity strategy described later.
 
-Multiple Machine Learning and Deep Learning approaches were developed and compared.
+---
 
-The modelling process included:
+## 9. Next-Month Data Usage Regression
 
-- Training regression models.
-- Evaluating predictions on validation data.
-- Comparing model performance.
-- Testing the selected model on unseen test data.
+### Objective
 
-### 8.3 Evaluation Metrics
+The regression task estimates how much data a customer is expected to consume during the following month.
 
-| Metric | Purpose |
-|---|---|
-| MAE | Measures the average absolute prediction error. |
-| RMSE | Penalizes larger prediction errors more heavily. |
-| R² Score | Measures how much variation in the target is explained by the model. |
+The target variable is:
 
-### 8.4 Selected Regression Model
+`next_month_data_gb`
 
-**Selected Model: Random Forest Regression**
+This is a supervised regression problem.
 
-Final test results:
+### Model Development
+
+The project explores regression approaches to estimate customer data consumption.
+
+The workflow includes:
+
+1. Preparing the regression target.
+2. Selecting relevant input features.
+3. Preprocessing numerical and categorical variables.
+4. Training regression models.
+5. Comparing prediction errors.
+6. Evaluating model performance using regression metrics.
+7. Selecting the best-performing model.
+
+### Models Evaluated
+
+- Linear Regression
+- Random Forest Regression
+
+### Selected Model: Random Forest Regression
+
+The Random Forest Regression model was selected for next-month data usage prediction.
+
+The trained model is represented by:
+
+`rf_reg_model`
+
+### Test Results
 
 | Evaluation Metric | Test Result |
 |---|---:|
@@ -299,171 +350,309 @@ Final test results:
 | RMSE | 7.9840 GB |
 | R² Score | 0.9532 |
 
-The model achieved a strong R² score, indicating that it explains a substantial proportion of the variation in next-month data usage.
+### Metric Interpretation
 
-The MAE indicates an average absolute prediction error of approximately 4.29 GB.
+- **MAE:** Measures the average absolute difference between actual and predicted data usage.
+- **RMSE:** Measures prediction error while giving greater weight to larger errors.
+- **R² Score:** Measures how much of the variation in the target variable is explained by the model.
 
-## 9. Customer Segmentation and Business Analysis
+The R² score of 0.9532 indicates that the selected regression model explains approximately 95.32% of the variation in the test target under the evaluated setup.
 
-Additional analysis was conducted to understand customer behavior using churn-risk predictions and data usage predictions.
+### Business Relevance
 
-### 9.1 Churn Risk Segmentation
+Usage prediction can help NovaLink Mobile understand customer consumption patterns and identify potential mismatches between customer usage and available plan allowances.
 
-Customers were grouped into different predicted churn-risk categories.
+It can support:
 
-The segmentation helps distinguish customers who may require different levels of retention attention.
-
-Actual churn rates were also examined across predicted risk categories to understand whether the segments reflected meaningful differences in customer behavior.
-
-### 9.2 Predicted Usage Segmentation
-
-Customers were grouped according to predicted data usage categories:
-
-- Low Usage
-- Moderate Usage
-- Near Limit
-- Over Allowance
-
-This categorization helps understand potential differences between customer consumption patterns and available data allowances.
-
-### 9.3 Combined Customer Analysis
-
-Churn-risk segments and predicted usage categories were analyzed together.
-
-This provides a more comprehensive view of customer behavior and helps identify customer groups that may require further investigation.
-
-### 9.4 Data Allowance Mismatch Analysis
-
-The analysis also examined potential mismatches between customer data consumption and available allowances.
-
-These insights can support data plan suitability reviews and customer service improvements.
-
-## 10. Key Business Recommendations
-
-Based on the project analysis and model results, the following recommendations are proposed.
-
-### 10.1 Prioritize High-Risk Customers
-
-- Use churn probabilities to prioritize customers for retention review.
-- Focus initial attention on customers with higher predicted churn risk.
-- Apply the 8% review capacity as a prioritization constraint.
-
-### 10.2 Personalize Retention Strategies
-
-- Examine customer satisfaction and service-related indicators.
-- Review dropped-call rates and network performance.
-- Analyze support interactions and billing patterns.
-- Develop appropriate retention strategies based on customer needs.
-
-### 10.3 Improve Data Plan Recommendations
-
-- Identify customers whose predicted usage is close to or above their data allowance.
-- Review potential data allowance mismatches.
-- Consider suitable data plans based on expected consumption.
-
-### 10.4 Improve Customer Experience
-
-- Monitor network-related customer issues.
-- Identify customers experiencing repeated service problems.
-- Use analytical insights to support better service decisions.
-
-### 10.5 Support Business Planning
-
-- Use usage forecasts to understand future data requirements.
-- Use churn-risk predictions to support retention planning.
-- Combine customer segmentation insights with business decision-making.
-
-## 11. Final Project Results
-
-The final selected models and their test performance are summarized below.
-
-| Task | Selected Model | Evaluation Metric | Test Result |
-|---|---|---|---:|
-| Churn Classification | Wider MLP | Accuracy | 70.15% |
-| Churn Classification | Wider MLP | Recall | 64.74% |
-| Churn Classification | Wider MLP | PR-AUC | 41.09% |
-| Usage Regression | Random Forest Regression | MAE | 4.2888 GB |
-| Usage Regression | Random Forest Regression | RMSE | 7.9840 GB |
-| Usage Regression | Random Forest Regression | R² | 0.9532 |
-
-These results represent the selected models' reported test performance.
-
-## 12. Project Structure
-
-The submission contains the dataset and the completed Jupyter Notebook.
-
-```text
-UC05_Telecom_Customer_Analysis/
-│
-├── UC05_Telecom_Customer_Analysis.ipynb
-│
-├── telecom_customers.jsonl
-│
-└── README.md
-```
-
-The filenames above should be adjusted to match the actual submitted files.
-
-## 13. Installation and Execution
-
-### Prerequisites
-
-- Python 3.x
-- Jupyter Notebook or JupyterLab
-- Required Python libraries
-
-### Install Required Libraries
-
-Install the commonly used libraries using:
-
-```bash
-pip install pandas numpy matplotlib seaborn scikit-learn scipy tensorflow jupyter
-```
-
-A SQL engine or database environment may also be required depending on the SQL implementation used in the notebook.
-
-### Run the Project
-
-1. Download or extract the project ZIP file.
-2. Keep the dataset and notebook in their expected locations.
-3. Open a terminal in the project directory.
-4. Start Jupyter Notebook:
-
-```bash
-jupyter notebook
-```
-
-5. Open `UC05_Telecom_Customer_Analysis.ipynb`.
-6. Execute the notebook cells sequentially.
-
-**Note:** If the notebook uses specific dataset paths or additional libraries, update the paths and install the required dependencies accordingly.
-
-## 14. Expected Outcomes
-
-The project demonstrates how telecom customer data can be used to:
-
-- Understand customer churn patterns.
-- Predict potential customer churn.
-- Forecast next-month data usage.
-- Identify customers requiring retention attention.
-- Analyze customer usage and allowance mismatches.
-- Generate actionable business insights.
-- Support data-driven customer retention and service planning.
-
-## 15. Conclusion
-
-The Telecom Customer Analytics project successfully developed an analytical workflow for customer churn prediction and next-month data usage forecasting.
-
-The Wider MLP was selected for churn classification based on the 8% customer-review capacity objective, while Random Forest Regression was selected for next-month data usage prediction.
-
-The project also demonstrated the value of combining customer segmentation, statistical analysis, SQL, Machine Learning, and Deep Learning to understand telecom customer behavior.
-
-Overall, the developed analytical workflow provides decision-support insights that can help telecom businesses prioritize customer retention efforts, forecast data consumption, evaluate data plan suitability, and make more informed service decisions.
+- Identifying customers approaching their data limits.
+- Identifying customers likely to exceed their allowances.
+- Identifying customers who consistently use less data than their plans provide.
+- Supporting data-driven plan recommendations.
 
 ---
 
-**Project Domain:** Telecommunications / Customer Analytics
+## 10. Customer Segmentation
 
-**Project Type:** Machine Learning, Deep Learning, Classification, Regression, and Business Analytics
+### Objective
 
-**Primary Applications:** Customer Churn Prediction and Data Usage Forecasting
+Customer segmentation groups customers with similar characteristics and behavior.
+
+Unlike classification and regression, clustering is an unsupervised learning task. It does not require a predefined target label.
+
+### Approach
+
+The project explores K-Means clustering to identify customer groups using selected customer attributes and usage characteristics.
+
+The segmentation workflow includes:
+
+1. Selecting relevant customer attributes.
+2. Preparing numerical features.
+3. Scaling features where appropriate.
+4. Applying K-Means clustering.
+5. Assigning customers to clusters.
+6. Examining cluster characteristics.
+7. Interpreting the resulting customer groups.
+
+### Business Relevance
+
+Segmentation helps the company understand that customers do not all have the same needs.
+
+Different customer groups may require different approaches to:
+
+- Retention campaigns.
+- Data plan recommendations.
+- Customer engagement.
+- Usage monitoring.
+- Service improvement.
+
+Cluster assignments should be interpreted using their actual feature profiles rather than assuming that every cluster has a predefined business meaning.
+
+---
+
+## 11. Customer Review Capacity and Churn Prioritization
+
+### Business Constraint
+
+NovaLink Mobile has limited resources for contacting customers.
+
+The project considers an operational constraint under which the retention team can review only **8% of the customer base**.
+
+This means the company cannot contact every customer predicted to churn.
+
+### Risk-Based Prioritization
+
+The churn model's predicted probabilities can be used to rank customers from highest to lowest predicted churn risk.
+
+The prioritization process is:
+
+1. Generate churn probabilities for customers.
+2. Rank customers by predicted churn probability.
+3. Determine the maximum review capacity using the 8% constraint.
+4. Select the highest-risk customers within that capacity.
+5. Prioritize those customers for retention review.
+
+### Why This Matters
+
+A model that identifies many potential churn customers is not automatically the best operational solution.
+
+The company must also consider the number of customers its retention team can realistically contact.
+
+Risk ranking helps convert model predictions into a practical customer review queue.
+
+### Business Cost Considerations
+
+The project also considers the different consequences of retention decisions:
+
+- Missing a customer who eventually churns.
+- Contacting a customer who would not have churned.
+- Spending operational resources on customer outreach.
+
+These considerations help connect predictive model performance with business decision-making.
+
+---
+
+## 12. Model Evaluation and Comparison
+
+Different evaluation metrics are used depending on the analytical problem.
+
+### Classification Metrics
+
+| Metric | Purpose |
+|---|---|
+| Accuracy | Overall prediction correctness |
+| Precision | Reliability of positive churn predictions |
+| Recall | Ability to identify actual churn customers |
+| F1 Score | Balance between precision and recall |
+| ROC-AUC | Ability to distinguish between the two classes |
+| PR-AUC | Precision-recall performance, especially useful for imbalanced data |
+
+### Regression Metrics
+
+| Metric | Purpose |
+|---|---|
+| MAE | Average absolute prediction error |
+| RMSE | Error measure that penalizes larger mistakes |
+| R² | Explained variation in the target variable |
+
+### Clustering Evaluation
+
+Customer clusters are examined based on their characteristics and separation to understand whether the resulting groups provide meaningful business insights.
+
+The project uses different evaluation approaches for each task because classification, regression, and clustering solve different analytical problems.
+
+---
+
+## 13. Business Recommendations
+
+Based on the analytical objectives and model outputs, the following recommendations can support NovaLink Mobile.
+
+### 1. Prioritize High-Risk Customers
+
+Use churn probabilities to rank customers by predicted risk.
+
+Allocate retention resources to the highest-risk customers while respecting the 8% review-capacity constraint.
+
+### 2. Personalize Retention Strategies
+
+Retention actions should consider customer satisfaction, dropped-call rates, support interactions, billing patterns, and other relevant customer characteristics.
+
+A single retention strategy may not work equally well for every customer.
+
+### 3. Improve Telecom Plan Fit
+
+Use predicted next-month data consumption to identify customers whose current data allowances may not match their expected usage.
+
+Customers approaching or exceeding their allowances may benefit from suitable higher-capacity plans, while customers with consistently low usage may benefit from reviewing lower-cost alternatives.
+
+### 4. Monitor Usage Trends
+
+Regularly monitor customer data consumption to identify changes in usage patterns.
+
+This can help the company respond proactively to increasing or decreasing consumption.
+
+### 5. Use Customer Segmentation for Targeted Campaigns
+
+Use customer clusters to understand different behavioral groups and design more relevant communication and retention campaigns.
+
+### 6. Monitor Model Performance
+
+Evaluate predictive models periodically using new customer data.
+
+Changes in customer behavior, service quality, and market conditions can affect model performance over time.
+
+### 7. Combine Predictions with Business Judgment
+
+Model outputs should support business decisions rather than automatically determine customer treatment.
+
+Retention teams should consider customer context, operational costs, and the effectiveness of previous retention actions.
+
+---
+
+## 14. Technologies and Tools Used
+
+| Technology / Tool | Purpose |
+|---|---|
+| Python | Data processing and model development |
+| Jupyter Notebook | Project implementation and analysis |
+| Pandas | Data manipulation and cleaning |
+| NumPy | Numerical operations |
+| Matplotlib | Data visualization |
+| Seaborn | Statistical visualization |
+| Scikit-learn | Machine learning, preprocessing, regression, classification, and clustering |
+| TensorFlow / Keras | Neural network development |
+| SQL | Structured data retrieval and analysis |
+| MySQL / Workbench | SQL practice and database querying |
+
+---
+
+## 15. Project Repository Structure
+
+The GitHub repository contains the main project notebook and documentation.
+
+```text
+UC05_Telecom_Plan_Fit_Analysis/
+│
+├── Ipynb_Notebook/
+│   └── UC05_Telecom_Plan_Fit_Analysis.ipynb
+│
+├── .gitattributes
+├── .gitignore
+└── README.md
+```
+
+### Local Project Assets
+
+The following files are retained in the local project folder and excluded from GitHub because of their size:
+
+```text
+UC05_Telecom_Plan_Fit_Analysis/
+│
+├── dataset/
+│   └── raw/
+│       └── UC05_Telecom_Plan_Fit_Unclean_600k.jsonl
+│
+└── Ipynb_Notebook/
+    └── Models/
+        ├── wider_mlp.keras
+        └── random_forest_regression.pkl
+```
+
+### Saved Model Artifacts
+
+| File | Description |
+|---|---|
+| `wider_mlp.keras` | Trained Wider MLP churn classification model |
+| `random_forest_regression.pkl` | Trained Random Forest data usage regression model |
+
+**Important:** The raw dataset and trained model artifacts are available in the local project folder but are not included in the GitHub repository. The notebook and README are included in GitHub.
+
+---
+
+## 16. How to Run the Project
+
+### Prerequisites
+
+Install Python and Jupyter Notebook, along with the required project libraries.
+
+Example installation:
+
+```bash
+pip install pandas numpy matplotlib seaborn
+pip install scikit-learn tensorflow joblib
+pip install jupyter
+```
+
+### Execution Steps
+
+1. Clone or download the GitHub repository.
+2. Open the project folder.
+3. Place the original dataset in the expected local dataset directory.
+4. Ensure the saved model files are available in the expected Models directory if using saved-model inference.
+5. Open `UC05_Telecom_Plan_Fit_Analysis.ipynb` using Jupyter Notebook.
+6. Configure the notebook's file paths if your local folder structure differs.
+7. Execute the notebook cells in sequence.
+
+**Note:** The dataset and saved model files are not downloaded automatically from GitHub. They must be made available locally before running notebook sections that depend on them.
+
+---
+
+## 17. Key Project Outcomes
+
+The project brings together three complementary analytical approaches:
+
+| Analytical Task | Selected Approach | Business Purpose |
+|---|---|---|
+| Churn Classification | Wider MLP | Identify customers at risk of leaving |
+| Data Usage Regression | Random Forest Regression | Forecast next-month data consumption |
+| Customer Segmentation | K-Means Clustering | Identify groups with similar customer characteristics |
+
+### Final Selected Model Results
+
+| Task | Model | Test Results |
+|---|---|---|
+| Churn Classification | Wider MLP | Accuracy: 70.15%, Recall: 64.74%, PR-AUC: 41.09% |
+| Data Usage Regression | Random Forest Regression | MAE: 4.2888 GB, RMSE: 7.9840 GB, R²: 0.9532 |
+
+The project also incorporates an 8% customer review-capacity constraint to connect churn predictions with operational retention planning.
+
+---
+
+## 18. Conclusion
+
+The **UC05 Telecom Customer Plan Fit and Retention Analysis** project demonstrates how data analytics, SQL, machine learning, and deep learning can be combined to address practical telecommunications business challenges.
+
+Through data cleaning, exploratory analysis, chronological model evaluation, churn classification, data usage forecasting, and customer segmentation, the project develops a structured approach to understanding customer behavior.
+
+The churn classification model helps identify customers who may require retention attention, while the regression model provides estimates of future data consumption. Customer segmentation adds another perspective by grouping customers with similar characteristics.
+
+Most importantly, the project connects analytical outputs to business constraints by considering the company's limited 8% customer review capacity.
+
+Overall, the solution demonstrates how predictive analytics can support more informed customer retention decisions, improved telecom plan fit, and proactive customer management.
+
+---
+
+## Team HUB-B2
+
+**Project:** UC05 – Telecom Customer Plan Fit and Retention Analysis  
+**Business Scenario:** NovaLink Mobile  
+**Team Members:** Madhu Kunchala, Suman Srinivas, Manda Lohitha, Veerapaneni Sreya Angelin, Mohammad Arfan
